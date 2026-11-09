@@ -22,4 +22,4 @@ $ git st
 
 ## Partie 2 : comitter , et corriger un commit 
 
-
+Quand on fair le git diff, on voit bien les lines qui vont être mises dans le commit 
