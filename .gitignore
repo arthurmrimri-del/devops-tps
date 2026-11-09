@@ -1,0 +1,6 @@
+# dossier build
+build/
+# fichier local :
+*.local
+
+
