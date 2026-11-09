@@ -19,6 +19,11 @@ $ git st
 ?? .gitignore
 ?? documentation.md
 
+### git attributes
+
+arthu@4rthur UCRT64 ~/OneDrive - Groupe ESAIP/ING_4/DevOps/TP3/inventaire (master)
+$ git ls-files --eol script.sh
+i/lf    w/lf    attr/                   script.sh
 
 ## Partie 2 : comitter , et corriger un commit 
 
