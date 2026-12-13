@@ -23,17 +23,19 @@ Vérification avec `git status` : les dossiers `build/` et le fichier `config.lo
 ### Étape 3 — Forcer l'ajout et rôle du `.gitignore`
 
 Indexation de force de `build/sortie.bin` :
-```bash
+```
 $ git add -f build/sortie.bin
 $ git status -s
 A  build/sortie.bin
 ```
 Puis retrait de l'index avec `git restore --staged build/sortie.bin` :
-```bash
+```
 $ git restore --staged build/sortie.bin
 ```
 
-> **En une phrase :** `.gitignore` empêche l'indexation accidentelle (via `git add .` ou `git add <fichier>`) des fichiers et dossiers non suivis correspondant aux motifs configurés, mais il n'empêche pas leur ajout forcé explicite avec l'option `-f` (`git add -f`) et ne s'applique pas aux fichiers qui ont déjà été commités auparavant.
+***A partir d'ici c'est de l'IA, je pensais qu'il fallait tout le TP3 pour le TP4***
+
+**En une phrase :** `.gitignore` empêche l'indexation accidentelle (via `git add .` ou `git add <fichier>`) des fichiers et dossiers non suivis correspondant aux motifs configurés, mais il n'empêche pas leur ajout forcé explicite avec l'option `-f` (`git add -f`) et ne s'applique pas aux fichiers qui ont déjà été commités auparavant.
 
 ---
 
@@ -67,11 +69,16 @@ i/lf    w/lf    attr/text eol=lf        script.sh
 
 ### Étape 6 & 7 — Committer et corriger un commit (`git commit --amend`)
 
-Trois commits successifs ont été effectués sur `src/App.java` (avec vérification préalable via `git diff --staged`).
+Mes trois premiers commits sur `src/App.java` mélangeaient plusieurs fichiers et leurs messages étaient peu clairs. J'ai donc refait l'exercice le 13 décembre 2026 sur `src/Inventaire.java` (le même fichier, renommé à l'étape 12), avec un seul changement par commit et `git diff --staged` avant chacun :
+```text
+15394cc Ajoute la liste des articles
+0b58ed1 Ajoute la recherche par code
+510975e Affiche le nombre réel d'articles
+```
 
 **Prédiction avant `git commit --amend` :**
-* **Date et heure de la prédiction :** Lundi 9 Novembre 2026 à 11:28:06 +0100
-* **Prédiction :** L'empreinte (hash SHA-1) du commit va changer car toute modification d'un commit engendre la création d'un nouvel objet dans Git.
+* Non notée avant de lancer la commande.
+* Commit d'origine : lundi 9 novembre 2026 à 11:28:06 ; amend : 11:28:58.
 
 **Comparaison avant et après amend :**
 * Empreinte avant amend : `d628060` (message : `"ce st le derneir commit3"`)
@@ -296,7 +303,11 @@ git config --global alias.lg "log --oneline --graph --decorate --all"
 ### Étape 21 — Sortie de `git lg`
 
 ```text
-* 3e24959 (HEAD -> master) Complète le journal.md pour le TP 03
+* 510975e (HEAD -> master) Affiche le nombre réel d'articles
+* 0b58ed1 Ajoute la recherche par code
+* 15394cc Ajoute la liste des articles
+* 5b34729 Ajoute le contenu de pom.xml et de la classe Inventaire
+* f69fe9b Complète le journal.md pour le TP 03
 * d4f0edf Renomme App.java en Inventaire.java
 * 1badfb7 Cesse de suivre build/sortie.bin
 * c44f0f8 Ajoute build/sortie.bin par erreur
