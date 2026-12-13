@@ -43,8 +43,8 @@ $ git restore --staged build/sortie.bin
 
 Création du dossier `logs/` et ajout du fichier `logs/.gitkeep`.
 
-> **Pourquoi `.gitkeep` est nécessaire :**  
-> Git est un gestionnaire de contenu qui ne suit que des fichiers (blobs) et des arborescences menant à des fichiers (trees). Un dossier vide sans fichier n'a pas d'existence propre dans l'index ou l'historique de Git. La convention communautaire `.gitkeep` (fichier vide placé dans le dossier) permet d'indexer ce fichier et donc de forcer Git à conserver et versionner la structure du dossier `logs/`.
+**Pourquoi `.gitkeep` est nécessaire :**  
+Git est un gestionnaire de contenu qui ne suit que des fichiers (blobs) et des arborescences menant à des fichiers (trees). Un dossier vide sans fichier n'a pas d'existence propre dans l'index ou l'historique de Git. La convention communautaire `.gitkeep` (fichier vide placé dans le dossier) permet d'indexer ce fichier et donc de forcer Git à conserver et versionner la structure du dossier `logs/`.
 
 ---
 
@@ -84,8 +84,8 @@ Mes trois premiers commits sur `src/App.java` mélangeaient plusieurs fichiers e
 * Empreinte avant amend : `d628060` (message : `"ce st le derneir commit3"`)
 * Empreinte après amend : `ec60275` (message corrigé : `"c'est le dernier commit 3"`)
 
-> **Que s'est-il passé ?**  
-> Dans Git, les objets commit sont strictement immuables : l'identifiant SHA-1 est calculé à partir de la somme de contrôle de l'ensemble de ses métadonnées (arbre des fichiers, hash du commit parent, nom et email de l'auteur, date, message de commit). Modifier le message via `git commit --amend` ne modifie donc pas le commit existant, mais crée un tout nouveau commit avec une nouvelle empreinte qui remplace l'ancien au sommet de la branche. L'ancien commit reste orphelin mais traçable dans le journal de références (`git reflog`).
+**Que s'est-il passé ?**  
+Dans Git, les objets commit sont strictement immuables : l'identifiant SHA-1 est calculé à partir de la somme de contrôle de l'ensemble de ses métadonnées (arbre des fichiers, hash du commit parent, nom et email de l'auteur, date, message de commit). Modifier le message via `git commit --amend` ne modifie donc pas le commit existant, mais crée un tout nouveau commit avec une nouvelle empreinte qui remplace l'ancien au sommet de la branche. L'ancien commit reste orphelin mais traçable dans le journal de références (`git reflog`).
 
 ---
 
@@ -121,8 +121,8 @@ Changes not staged for commit:
 	deleted:    doc/brouillon.md
 ```
 
-> **Que faut-il faire de plus pour que la suppression entre dans le prochain commit ?**  
-> La commande système `rm` ne supprime le fichier que dans le répertoire de travail (Working Tree). Pour que cette suppression entre dans le prochain commit, il faut obligatoirement l'indexer dans la Staging Area, soit avec `git add doc/brouillon.md`, soit avec `git rm doc/brouillon.md`.
+**Que faut-il faire de plus pour que la suppression entre dans le prochain commit ?**  
+La commande système `rm` ne supprime le fichier que dans le répertoire de travail (Working Tree). Pour que cette suppression entre dans le prochain commit, il faut obligatoirement l'indexer dans la Staging Area, soit avec `git add doc/brouillon.md`, soit avec `git rm doc/brouillon.md`.
 
 ---
 
@@ -140,8 +140,8 @@ Changes to be committed:
 	deleted:    doc/notes.md
 ```
 
-> **Comparaison avec l'étape 9 : qu'est-ce que `git rm` fait en une seule commande ?**  
-> `git rm` réalise deux opérations en un seul geste : il supprime le fichier physiquement de l'espace de travail (Working Tree) ET enregistre directement cette suppression dans l'Index (Staging Area). La suppression apparaît donc immédiatement prête à être validée sous `Changes to be committed`, sans nécessiter un `git add` supplémentaire.
+**Comparaison avec l'étape 9 : qu'est-ce que `git rm` fait en une seule commande ?**  
+`git rm` réalise deux opérations en un seul geste : il supprime le fichier physiquement de l'espace de travail (Working Tree) ET enregistre directement cette suppression dans l'Index (Staging Area). La suppression apparaît donc immédiatement prête à être validée sous `Changes to be committed`, sans nécessiter un `git add` supplémentaire.
 
 ---
 
@@ -161,9 +161,9 @@ On branch master
 nothing to commit, working tree clean
 ```
 
-> **Option et ce qu'elle laisse derrière elle :**  
-> L'option est `--cached` (`git rm --cached <fichier>`).  
-> Elle supprime le fichier de l'Index (Staging Area) et des commits futurs, mais le **laisse intact sur le disque** dans le répertoire de travail. Comme `build/` est listé dans `.gitignore`, le fichier redevient automatiquement ignoré et n'apparaît plus du tout dans `git status`.
+**Option et ce qu'elle laisse derrière elle :**  
+L'option est `--cached` (`git rm --cached <fichier>`).  
+Elle supprime le fichier de l'Index (Staging Area) et des commits futurs, mais le **laisse intact sur le disque** dans le répertoire de travail. Comme `build/` est listé dans `.gitignore`, le fichier redevient automatiquement ignoré et n'apparaît plus du tout dans `git status`.
 
 ---
 
@@ -176,8 +176,8 @@ $ git status -s
 R  src/App.java -> src/Inventaire.java
 ```
 
-> **Git parle-t-il d'un renommage, ou d'une suppression plus d'un ajout ?**  
-> Git indique explicitement un renommage avec la lettre `R` dans la première colonne (Index). `git mv` renomme le fichier sur le disque et indexe l'opération en associant l'ancien et le nouveau chemin avec le même identifiant de contenu (blob SHA).
+**Git parle-t-il d'un renommage, ou d'une suppression plus d'un ajout ?**  
+Git indique explicitement un renommage avec la lettre `R` dans la première colonne (Index). `git mv` renomme le fichier sur le disque et indexe l'opération en associant l'ancien et le nouveau chemin avec le même identifiant de contenu (blob SHA).
 
 ---
 
@@ -189,9 +189,9 @@ R  src/App.java -> src/Inventaire.java
    * `git diff` n'affiche plus rien (sortie vide).
    * `git diff --staged` affiche la modification prête à être commitée.
 
-> **Ce que compare chacune des deux commandes :**  
-> * `git diff` compare le **répertoire de travail (Working Tree)** avec **l'Index (Staging Area)**. Elle montre ce qui est modifié localement mais pas encore indexé.  
-> * `git diff --staged` (ou `git diff --cached`) compare **l'Index (Staging Area)** avec le dernier commit (**HEAD**). Elle montre ce qui est prêt à être intégré dans le prochain commit.
+**Ce que compare chacune des deux commandes :**  
+* `git diff` compare le **répertoire de travail (Working Tree)** avec **l'Index (Staging Area)**. Elle montre ce qui est modifié localement mais pas encore indexé.  
+* `git diff --staged` (ou `git diff --cached`) compare **l'Index (Staging Area)** avec le dernier commit (**HEAD**). Elle montre ce qui est prêt à être intégré dans le prochain commit.
 
 ---
 
@@ -275,9 +275,9 @@ $ git stash list
 stash@{0}: On master: essai A
 ```
 
-> **Quelle différence entre `apply` et `pop` ?**  
-> * `git stash pop` applique les modifications du stash sur le répertoire de travail **ET supprime** immédiatement l'entrée correspondante de la pile de stash (équivalent à un `apply` suivi d'un `drop`).  
-> * `git stash apply` applique les modifications sur le répertoire de travail **MAIS conserve** l'entrée dans la pile de stash, permettant de la réutiliser ultérieurement.
+**Quelle différence entre `apply` et `pop` ?**  
+* `git stash pop` applique les modifications du stash sur le répertoire de travail **ET supprime** immédiatement l'entrée correspondante de la pile de stash (équivalent à un `apply` suivi d'un `drop`).  
+* `git stash apply` applique les modifications sur le répertoire de travail **MAIS conserve** l'entrée dans la pile de stash, permettant de la réutiliser ultérieurement.
 
 Vidage de la pile :
 ```bash
