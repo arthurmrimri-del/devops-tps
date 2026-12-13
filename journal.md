@@ -3,29 +3,30 @@
 # 1 — Un dépôt neuf
 * Phrase exacte affichée par Git : "No commits yet"
 * À propos de src/ : Git liste uniquement le dossier "src/" dans les "Untracked files", sans descendre jusqu'à "App.java".
-* Contenu de .git/ : Il y a 9 entrées utiles (HEAD, config, description, hooks/, info/, objects/, refs/). Le fichier `HEAD` indique la branche courante, et `objects/` stocke le contenu.
+* Contenu de .git/ : Il y a 7 entrées, 9 lignes avec `.` et `..` (HEAD, config, description, hooks/, info/, objects/, refs/). Le fichier `HEAD` indique la branche courante, et `objects/` stocke le contenu.
 
 # 2 — Le trajet d'un fichier, prédit puis vérifié
 
 **Étape 3 : État de départ**
 * Prédiction : untracked / untracked
-* Réel : untracked (les 4 fichiers/dossiers apparaissent dans "Untracked files").
+* Réel : untracked / untracked (les 4 fichiers/dossiers apparaissent dans "Untracked files").
 
 **Étape 4 : git add README.md**
 * Prédiction : staged / unmodified
-* Réel : staged (le fichier apparaît en "new file" sous "Changes to be committed").
+* Réel : staged / unmodified (le fichier apparaît en "new file" sous "Changes to be committed").
 
 **Étape 5 : Modification de README.md sans git add**
 * Prédiction : staged / modified
-* Réel : Le fichier apparaît DEUX fois. Une fois dans "Changes to be committed" (l'index) et une fois dans "Changes not staged for commit" (le répertoire de travail).
+* Réel : staged / modified. Le fichier apparaît DEUX fois. Une fois dans "Changes to be committed" (l'index) et une fois dans "Changes not staged for commit" (le répertoire de travail).
 
 **Étape 6 : git commit "Ajoute le README"**
 * Prédiction : modified / unmodified
-* Réel : La version indexée part dans le commit. La version modifiée reste en rouge sous "Changes not staged for commit".
+* Réel : unmodified / modified. La version indexée part dans le commit. La version modifiée reste en rouge sous "Changes not staged for commit".
+* Correction : ma prédiction était inversée. Après le commit, l'index est identique au dernier commit (unmodified), c'est le répertoire de travail qui est encore modifié.
 
 **Étape 7 : git add puis git commit "Complète le README"**
 * Prédiction : unmodified / unmodified
-* Réel : README.md n'apparaît plus du tout. Il est sécurisé dans le dépôt.
+* Réel : unmodified / unmodified. README.md n'apparaît plus du tout. Il est sécurisé dans le dépôt.
 
 # 3 — La vue courte
 
@@ -51,3 +52,16 @@
 5a14ec7 (HEAD -> master) Ajoute le reste des fichiers du projet
 c3f3c90 Complète le README
 5658b91 Ajoute le README
+
+Après l'ajout du contenu de `pom.xml` et `src/App.java` (vides au départ) et du journal :
+
+```
+28eb88f Complète le journal du TP 02
+24cecc4 Ajoute le contenu de pom.xml et App.java
+5a14ec7 Ajoute le reste des fichiers du projet
+c3f3c90 Complète le README
+5658b91 Ajoute le README
+```
+
+* Nombre de commits : 5
+* Sept caractères du plus récent : `28eb88f`
