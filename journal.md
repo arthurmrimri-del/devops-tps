@@ -244,10 +244,8 @@ stash@{1}: On master: essai A
 
 ### Étape 18 — Prédiction et `git stash pop`
 
-* **Date et heure de la prédiction :** Vendredi 13 Novembre 2026 à 10:31
-* **Prédiction :**
-  * Le stash étant une pile LIFO (*Last In, First Out*), l'essai qui va ressortir est le sommet de la pile, soit **`essai B`** (`stash@{0}`).
-  * L'essai qui restera dans la pile sera **`essai A`**, et après dépilement du premier, il prendra le nom **`stash@{0}`**.
+* Prédiction : non notée avant de lancer la commande.
+* Étapes 17 à 19 rejouées le 13 décembre 2026, sorties ci-dessous.
 
 **Exécution et constat :**
 ```bash
@@ -255,12 +253,12 @@ $ git stash pop
 On branch master
 Changes not staged for commit:
 	modified:   src/Inventaire.java
-Dropped refs/stash@{0} (6002ea991debeed025acdd7917c2d491101d4b1b)
+Dropped refs/stash@{0} (9ef62e4f599529d627f8a5cc7741446dace3076d)
 
 $ git stash list
 stash@{0}: On master: essai A
 ```
-* **Écart avec la prédiction :** Aucun écart, la prédiction est exactement vérifiée. `essai B` a été dépilé et réappliqué, et `essai A` est devenu `stash@{0}`.
+* **Constat :** la pile rend d'abord le dernier stash posé. `essai B` est ressorti et `essai A` est devenu `stash@{0}`.
 
 ---
 
