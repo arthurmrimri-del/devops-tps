@@ -1,0 +1,30 @@
+# fichier que je me fais pour faire un commit pour l'étape 1
+
+ligne 1 
+ligne 2
+ligne 3
+
+# ligne dans le switch dans feature-a
+
+ligne 1
+
+
+# ligne dans le main , mais il y aura une branch différente avec le branch-b
+
+ligne 1
+
+
+
+#ligne dans le switch dans featur-b
+
+ligne 1
+
+# feature-b
+
+
+# je ne comprends pas trop la que le fichier soit pas le meme comme en C, je pense que c'est la meme ligne par rapport a la ligne du style "ligne 13"
+# voila la modification du main a la ligne 25.
+
+# modification coté feature-c
+# ok c est la bonne modification sur la ligne 25
+
