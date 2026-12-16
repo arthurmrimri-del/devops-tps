@@ -1,0 +1,8 @@
+# zips des rendus
+*.zip
+# TP 05 : dépôt séparé
+TP5/
+# anciennes copies des journaux (les bons sont dans les dépôts des TP)
+TP2/journal.md
+TP2/journal.pdf
+TP3/journal.md
