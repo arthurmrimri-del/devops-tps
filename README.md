@@ -9,4 +9,4 @@ Arthur MARIE - ING 4, module CI/CD (Git, GitHub Actions & Docker).
 | 03 | Opérations courantes (local) | TP3/inventaire |
 | 04 | Maîtriser les fusions | TP4/merge-lab |
 
-Chaque dossier garde l'historique de ses commits. Pour le voir : git log --oneline -- TP3/inventaire
+Chaque dossier garde l'historique de ses commits. Pour le voir : git log --oneline --graph
