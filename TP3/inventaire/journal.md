@@ -333,5 +333,5 @@ git config --global alias.lg "log --oneline --graph --decorate --all"
    * Par défaut, un simple git stash ignore les fichiers non suivis (*untracked files*), affichant No local changes to save.  
    * Avec git stash push -u (ou --include-untracked), Git inclut également les fichiers non suivis dans la sauvegarde du stash et nettoie complètement l'espace de travail.
 
-2. **Restauration depuis un commit antérieur (git restore --source=HEAD~n fichier) :**  
-   * Lancer git restore --source=HEAD~1 src/Inventaire.java : comme à HEAD~1 le fichier s'appelait encore src/App.java, le chemin src/Inventaire.java n'existait pas dans l'arbre source de HEAD~1. Git interprète donc cette restauration en supprimant src/Inventaire.java du répertoire de travail local. Pour récupérer le contenu antérieur au renommage de l'étape 12, il faut cibler son ancien nom avec --source=HEAD~1 src/App.java.
+2. **Restauration depuis un commit antérieur (git restore --source=HEAD\~n fichier) :**  
+   * Lancer git restore --source=HEAD\~1 src/Inventaire.java : comme à HEAD\~1 le fichier s'appelait encore src/App.java, le chemin src/Inventaire.java n'existait pas dans l'arbre source de HEAD\~1. Git interprète donc cette restauration en supprimant src/Inventaire.java du répertoire de travail local. Pour récupérer le contenu antérieur au renommage de l'étape 12, il faut cibler son ancien nom avec --source=HEAD\~1 src/App.java.
